@@ -84,7 +84,8 @@ nav button.active { background:var(--accent); color:#fff; }
   </div>
 </div>
 
-<script src="pictograms_data.js"></script>
+<script src="pictograms_data_1.js"></script>
+<script src="pictograms_data_2.js"></script>
 <script>
 const CATS = {"أساسي":["أنا","أريد","نعم","لا","أكثر","توقف","انتظر","مساعدة","شكرا","مرحبا"],
 "احتياجات":["ماء","أكل","شرب","حمام","ألم"],
@@ -115,7 +116,7 @@ async function boot() {
 
 let items = [];
 function buildBoard(custom) {
-  items = custom || Object.entries(PICTO).map(([label,id]) => ({label, img:(typeof PICTO_DATA!=='undefined' && PICTO_DATA[label]) || 'pictograms/'+id+'.png'}));
+  items = custom || Object.entries(PICTO).map(([label,id]) => ({label, img:((typeof PICTO_DATA1!=='undefined' && PICTO_DATA1[label]) || (typeof PICTO_DATA2!=='undefined' && PICTO_DATA2[label])) || 'pictograms/'+id+'.png'}));
   render(Object.keys(CATS)[0]);
 }
 function buildCats() {
